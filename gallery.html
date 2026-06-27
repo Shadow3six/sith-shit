@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sith Shit — Asset Gallery</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #050505;
+      color: #e6e6e6;
+      padding: 32px;
+    }
+    h1 {
+      font-size: 28px;
+      font-weight: 600;
+      letter-spacing: -1px;
+      margin-bottom: 8px;
+    }
+    .sub {
+      color: #9aa0a6;
+      font-size: 14px;
+      margin-bottom: 24px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: #111;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+    .card:hover { border-color: rgba(255,255,255,0.15); }
+    .card img {
+      width: 100%;
+      aspect-ratio: 3/4;
+      object-fit: cover;
+      display: block;
+      background: #000;
+    }
+    .card.square img { aspect-ratio: 1/1; }
+    .meta {
+      padding: 10px 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      color: #00e5ff;
+      word-break: break-all;
+    }
+    .actions {
+      padding: 8px 12px 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    button, .btn-approve, .btn-deny {
+      background: #111;
+      color: #e6e6e6;
+      border: 1px solid rgba(255,255,255,0.1);
+      padding: 6px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 12px;
+      text-decoration: none;
+      display: inline-block;
+    }
+    button:hover, .btn-approve:hover, .btn-deny:hover { border-color: rgba(255,255,255,0.3); }
+    .status {
+      font-size: 11px;
+      padding: 4px 8px;
+      border-radius: 6px;
+      background: #1a1a1a;
+      color: #9aa0a6;
+      display: inline-block;
+    }
+    .status.approved { color: #00ff88; border-color: rgba(0,255,136,0.3); }
+    .status.denied { color: #ff3b30; border-color: rgba(255,59,48,0.3); }
+    .toast {
+      position: fixed;
+      bottom: 16px;
+      right: 16px;
+      background: #111;
+      color: #e6e6e6;
+      border: 1px solid rgba(255,255,255,0.1);
+      padding: 10px 12px;
+      border-radius: 10px;
+      opacity: 0;
+      transition: opacity 0.2s;
+      z-index: 9999;
+    }
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <h1>Sith Shit Asset Gallery</h1>
+  <p class="sub">Approve, deny, or copy paths. Status saved to review-queue.md.</p>
+  <div class="grid" id="grid"></div>
+  <div class="toast" id="toast">Saved</div>
+
+  <script>
+    const FILES = [
+      'assets/batch-006-deco.png', 'assets/batch-007-organic.png', 'assets/batch-008-grid.png', 'assets/batch-009-swirl.png',
+      'assets/batch-010-deco-glow-hoodie.png', 'assets/batch-011-organic-sublimated-tee.png', 'assets/batch-012-grid-sublimated-hoodie.png', 'assets/batch-013-cosmic-tonal-tee.png', 'assets/batch-015-glitch-tonal-pant.png',
+      'assets/batch-016-tarot-demoness-tee.png', 'assets/batch-017-sweatpants-cream-black-japanese-grid.png', 'assets/batch-017-tarot-dark-angel-tee.png', 'assets/batch-018-cap-neon-trippy-swirl.png', 'assets/batch-018-tarot-hoodie.png',
+      'assets/batch-019-tarot-black-corset-tee.png', 'assets/batch-019-tee-indigo-muted-copper-grid.png', 'assets/batch-01-navy-art-deco-reaper.png', 'assets/batch-020-deco-tee.png', 'assets/batch-020-hoodie-black-gold-art-nouveau.png',
+      'assets/batch-021-organic-hoodie.png', 'assets/core-logo-tee.png',
+      'assets/designs/tarot-death-demoness.png',
+      'assets/pattern-01.png', 'assets/pattern-02.png', 'assets/pattern-03.png'
+    ];
+
+    const grid = document.getElementById('grid');
+    const toast = document.getElementById('toast');
+    let toastTimer;
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 2000);
+    }
+
+    function statusLabel(status) {
+      if (status === 'approved') return '<span class="status approved">Approved</span>';
+      if (status === 'denied') return '<span class="status denied">Denied</span>';
+      return '<span class="status">Pending</span>';
+    }
+
+    async function setStatus(filePath, status) {
+      await fetch('./api/status', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({filePath, status})
+      });
+      showToast(status.toUpperCase());
+      refresh();
+    }
+
+    async function refresh() {
+      const res = await fetch('./api/status');
+      const data = await res.json();
+      grid.innerHTML = '';
+      FILES.forEach(f => {
+        const isSquare = f.includes('pattern');
+        const status = data[f] || 'pending';
+        const abs = 'C:\\Users\\Austi\\set4lyfe-mock\\' + f.replace(/\//g, '\\');
+        const card = document.createElement('div');
+        card.className = 'card' + (isSquare ? ' square' : '');
+        card.innerHTML = `
+          <img src="${f}" alt="${f}" loading="lazy" onerror="this.style.background='#1a1a1a'; this.alt='missing'"/>
+          <div class="meta">${f}</div>
+          <div class="actions">
+            ${statusLabel(status)}
+            <button data-act="copy" data-path="${abs}">Copy Path</button>
+            <button data-act="approve" data-path="${f}">Approve</button>
+            <button data-act="deny" data-path="${f}">Deny</button>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    grid.addEventListener('click', (e) => {
+      const btn = e.target.closest('button');
+      if (!btn) return;
+      const act = btn.getAttribute('data-act');
+      const path = btn.getAttribute('data-path');
+      if (act === 'copy') {
+        navigator.clipboard.writeText(path).then(() => showToast('Copied'));
+      }
+      if (act === 'approve') setStatus(path, 'approved');
+      if (act === 'deny') setStatus(path, 'denied');
+    });
+
+    refresh();
+  </script>
+</body>
+</html>

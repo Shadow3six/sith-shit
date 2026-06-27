@@ -1,0 +1,68 @@
+=== Printify Streetwear Trends (https://printify.com/blog/streetwear-fashion-trends/) ===
+img.lazy{min-height:1px} Streetwear fashion trends 2026: Where the style is heading {"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://printify.com/#website","url":"https://printify.com","name":"Printify","publisher":{"@id":"https://printify.com/#organization"},"inLanguage":"en-US"},{"@type":"ImageObject","@id":"https://printify.com/wp-content/uploads/2026/06/00-Streetwear-fashion-trends.png","url":"https://printify.com/wp-content/uploads/2026/06/00-Streetwear-fashion-trends.png","width":"2432","height":"1622","caption":"Man on urban bridge wearing blue \u201cWellness\u201d sweatshirt, headphones, carrying a bag and a yellow cup.","inLanguage":"en-US"},{"@type":"BreadcrumbList","@id":"https://printify.com/blog/streetwear-fashion-trends/#breadcrumb","itemListElement":[{"@type":"ListItem","position":"1","item":{"@id":"/resource-center/","name":"Resource center"}},{"@type":"ListItem","position":"2","item":{"@id":"/blog/","name":"Blog"}},{"@type":"ListItem","position":"3","item":{"@id":"https://printify.com/blog/category/design-trends/","name":"Design trends"}},{"@type":"ListItem","position":"4","item":{"@id":"https://printify.com/blog/streetwear-fashion-trends/","name":"Streetwear fashion trends 2026: Where the style is heading this year"}}]},{"@type":"WebPage","@id":"https://printify.com/blog/streetwear-fashion-trends/#webpage","url":"https://printify.com/blog/streetwear-fashion-trends/","name":"Streetwear fashion trends 2026: Where the style is heading","datePublished":"2026-06-18T08:16:23+00:00","dateModified":"2026-06-18T08:18:20+00:00","isPartOf":{"@id":"https://printify.com/#website"},"primaryImageOfPage":{"@id":"https://printify.com/wp-content/uploads/2026/06/00-Streetwear-fashion-trends.png"},"inLanguage":"en-US","breadcrumb":{"@id":"https://printify.com/blog/streetwear-fashion-trends/#breadcrumb"}},{"@type":"Person","@id":"https://printify.com/author/andris-mucenieks/","name":"Andris Mucenieks","url":"https://printify.com/author/andri
+
+=== Printify Shirt Designs FAILED: <urlopen error _ssl.c:999: The handshake operation timed out> ===
+
+=== Printful Streetwear Design Ideas FAILED: <urlopen error _ssl.c:999: The handshake operation timed out> ===
+
+=== Printful Best-Selling T-Shirt Designs (https://www.printful.com/blog/best-selling-t-shirt-designs) ===
+
+ 
+ 
+     
+     
+     
+
+     
+    .pf-h5{font-size:16px;line-height:24px;}
+    .pf-h4,.pf-h5{font-weight:700;letter-spacing:0;}
+    .pf-h4{font-size:18px;line-height:24px;}
+    .pf-h3{letter-spacing:0;font-size:24px;line-height:32px;}
+    .pf-h2,.pf-h3{font-weight:700;}
+    .pf-h2{letter-spacing:-1px;font-size:36px;line-height:42px;}
+    .pf-h1{font-weight:700;letter-spacing:-1px;font-size:40px;line-height:46px;}
+    @media (min-width:768px){
+        .pf-h1{font-size:48px;line-height:54px;}
+    }
+    .pf-ui-subheading-lg{font-weight: normal;letter-spacing: 0;text-wrap: balance;font-size: 24px;line-height: 32px;}
+    .pf-ui-body,.pf-ui-subheading{font-weight:400;letter-spacing:0;line-height: 24px;}
+    .pf-ui-subheading{font-size:18px;}
+    .pf-ui-body {font-size: 16px;}
+    .pf-ui-legal{font-size:12px;line-height:18px;}
+    .pf-ui-caption,.pf-ui-legal{font-weight:400;letter-spacing:0;}
+    .pf-ui-caption{font-size:14px;line-height:22px;}
+
+    hr,img{border:0;}
+    body{font-family:'ProximaNova',sans-serif;margin:0;font-size:14px;line-height:1.42857143;color:#222;}
+    html{scroll-behavior:smooth;font-family:sans-serif;-webkit-text-size-adjust:100%;-ms-text-size-adjust:100%;}
+    nav{display:block;}
+    html:lang(ja) body {font-family: 'Noto Sans JP Scaled', sans-serif;}
+    a{background-color:transparent;}
+    a:active,a:hover{outline:0;}
+    h1{margin:.67em 0;}
+    img{vertical-align:middle;}
+    svg:not(:root){overflow:hidden;}
+    hr{height:0;-webkit-box-sizing:content-box;-moz-box-sizing:content-box;box-sizing:content-box;}
+    textarea{overflow:auto;}
+    button,input,textarea{margin:0;font:inherit;color:inherit;}
+    button{overflow:visible;}
+    button{text-transform:none;}
+    button,input[type=submit]{-webkit-appearance:button;cursor:pointer;}
+    button::-moz-focus-inner,input::-moz-focus-inner{padding:0;border:0;}
+    input[type=checkbox]{-webkit-box-sizing:border-box;-moz-box-sizing:border-box;box-sizing:border-box;padding:0;}
+    table{border-spacing:0;
+
+=== Vogue SS26 Menswear Trends (https://www.vogue.com/article/6-menswear-trend-predictions-for-spring-summer-2026) ===
+6 menswear trend predictions for Spring/Summer 2026 | Vogue (()=>{var r=class{constructor(){this.registry={}}register(t,e){if(this.registry[t])throw new Error("Event with key "+t+" already exists.");this.registry[t]=e,Object.defineProperty(this,t,{get(){return this.registry[t]},enumerable:!0,configurable:!1})}delete(t){delete this.registry[t],delete this[t]}get(t){let e=this.registry[t];if(!e)throw new Error("Event with key "+t+" is not registered.");return e}};(function(){let n=new r;window.Kendra=n})();})(); .dZoWtJ{margin:0;}/*!sc*/
+.cNCRRJ{margin:0;margin-top:3rem;}/*!sc*/
+data-styled.g1[id="BaseWrap-sc-SkJtP"]{content:"dZoWtJ,cNCRRJ,"}/*!sc*/
+.eefNau{margin:0;--type-token:consumptionEditorial.hed-standard;text-transform:none;font-family:VogueAvantGarde,Tajawal,helvetica,sans-serif;font-feature-settings:normal;font-style:normal;letter-spacing:-0.005263158016734653em;line-break:auto;line-height:1.2000000211927626em;font-size:36px;font-weight:600;overflow-wrap:normal;color:rgba(0,0,0,1);}/*!sc*/
+@media (min-width: 768px){.eefNau{font-size:40px;line-height:1.2em;}}/*!sc*/
+@media (min-width: 1024px){.eefNau{font-size:42px;line-height:1.2000000363304502em;}}/*!sc*/
+.eefNau a{color:inherit;}/*!sc*/
+.fhoeuy{margin:0;--type-token:consumptionEditorial.description-core;text-transform:none;font-family:AdobeGaramondPro,serif;font-feature-settings:normal;font-style:normal;letter-spacing:normal;line-break:auto;line-height:1.4099999596090877em;font-size:17px;font-weight:400;overflow-wrap:normal;color:rgba(0,0,0,1);}/*!sc*/
+.fhoeuy a{color:inherit;}/*!sc*/
+.hZyOWw{margin:0;--type-token:globalEditorial.accreditation-core;text-transform:uppercase;font-family:VogueAvantGarde,Tajawal,helvetica,sans-serif;font-feature-settings:normal;font-style:normal;letter-spacing:0.16363635659217834em;line-break:auto;line-height:1.3633333841959636em;font-size:12px;font-weight:600;overflow-wrap:normal;color:rgba(0,0,0,1);}/*!sc*/
+.hZyOWw a{color:inherit;}/*!sc*/
+.eHhdnE{margin:0;--type-token:globa
+

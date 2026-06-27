@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sith Shit — Design Review</title>
+  <style>
+    :root {
+      --bg: #0a0a0a;
+      --card: #111111;
+      --border: rgba(255, 255, 255, 0.06);
+      --muted: #9aa0a6;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      background: var(--bg);
+      color: #e6e6e6;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    }
+
+    .wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 32px 24px 80px;
+    }
+
+    .top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .title {
+      font-weight: 600;
+      font-size: 22px;
+      letter-spacing: -0.4px;
+    }
+
+    .stats {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    .card img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      background: #000;
+    }
+
+    .foot {
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .id {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      color: #00e5ff;
+      letter-spacing: 0.2px;
+    }
+
+    .type {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn {
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: transparent;
+      color: #fff;
+      cursor: pointer;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      font-size: 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn:hover { transform: translateY(-1px); }
+    .btn:active { transform: translateY(0); }
+
+    .approve {
+      color: #00ff9d;
+      background: rgba(0, 255, 157, 0.08);
+      border-color: rgba(0, 255, 157, 0.35);
+    }
+
+    .deny {
+      color: #ff5050;
+      background: rgba(255, 80, 80, 0.08);
+      border-color: rgba(255, 80, 80, 0.35);
+    }
+
+    .empty {
+      text-align: center;
+      color: var(--muted);
+      padding: 80px 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <div class="title">Design Review</div>
+      </div>
+      <div class="stats" id="stats">Loading...</div>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+
+  <script>
+    const ROOT = '';
+
+    async function load() {
+      const entries = await loadQueue();
+      const pending = entries.filter(e => e.status === 'pending');
+      const approved = entries.filter(e => e.status === 'approved').length;
+      const denied = entries.filter(e => e.status === 'denied').length;
+
+      document.getElementById('stats').textContent =
+        `${pending.length} pending · ${approved} approved · ${denied} denied`;
+
+      const grid = document.getElementById('grid');
+      if (!pending.length) {
+        grid.innerHTML = '<div class="empty">Nothing pending right now.<br>Click Refresh after new designs are generated.</div>';
+        return;
+      }
+
+      grid.innerHTML = pending.map(row => `
+        <div class="card" data-id="${escapeHtml(row.id)}">
+          <img src="${escapeHtml(relUrl(row.file))}" alt="${escapeHtml(row.id)}" />
+          <div class="foot">
+            <div>
+              <div class="id">${escapeHtml(row.id)}</div>
+              <div class="type">${escapeHtml(row.type || 'Apparel')}</div>
+            </div>
+            <div class="actions">
+              <button class="btn approve" title="Approve" data-id="${escapeHtml(row.id)}" data-status="approved">✓</button>
+              <button class="btn deny" title="Deny" data-id="${escapeHtml(row.id)}" data-status="denied">✕</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      grid.querySelectorAll('button').forEach(btn => {
+        btn.addEventListener('click', () => decide(btn.dataset.id, btn.dataset.status));
+      });
+    }
+
+    function escapeHtml(text) {
+      if (!text) return '';
+      return String(text)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function relUrl(file) {
+      if (!file) return '';
+      return String(file).replace(/\\\\/g, '/').replace(/^\/+/, '');
+    }
+
+    async function loadQueue() {
+      const res = await fetch('queue.json');
+      if (!res.ok) throw new Error('Failed to load queue.json');
+      return await res.json();
+    }
+
+    async function decide(id, status) {
+      if (!confirm(status === 'approved' ? `Approve ${id}?` : `Deny ${id}?`)) return;
+      const res = await fetch('decide.php?id=' + encodeURIComponent(id) + '&status=' + status);
+      const data = await res.json();
+      if (data.ok) {
+        load();
+      } else {
+        alert('Error: ' + (data.error || 'unknown'));
+      }
+    }
+
+    load();
+    setInterval(load, 4000);
+  </script>
+</body>
+</html>
