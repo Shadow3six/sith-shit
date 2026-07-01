@@ -1,0 +1,95 @@
+{
+  "products": [
+    {
+      "id": "arb-1001",
+      "title": "Kali Linux Penetration Testing Kit \u2014 Netrunner Edition",
+      "price": 89.99,
+      "category": "electronics",
+      "image": "/images/KIc17u9MSB4Ayhn0Dhrdf_YlDqGJcl.png",
+      "description": "Professional pentesting toolkit for cybersecurity research.",
+      "source_price": 42.5
+    },
+    {
+      "id": "arb-1002",
+      "title": "RFID NFC Research Bundle \u2014 13.56MHz Attack Surface Pack",
+      "price": 64.5,
+      "category": "electronics",
+      "image": "/images/gpt.png",
+      "description": "Covers RFID cloning, NFC fuzzing, and proximity auditing.",
+      "source_price": 29.99
+    },
+    {
+      "id": "arb-1003",
+      "title": "Lockpicking Precision Practice Set \u2014 Transparent Academy Kit",
+      "price": 54.0,
+      "category": "redteam",
+      "image": "/images/dope3.jpg",
+      "description": "Locksport practice set with tension tools and clear training locks.",
+      "source_price": 24.5
+    },
+    {
+      "id": "arb-1004",
+      "title": "Covert RF Surveillance Detector \u2014 Pocket Sweep Unit",
+      "price": 119.0,
+      "category": "redteam",
+      "image": "/images/dope5.jpg",
+      "description": "Compact RF detector for covert surveillance sweeps.",
+      "source_price": 54.25
+    },
+    {
+      "id": "arb-1005",
+      "title": "Hardware Hacking Dev Board \u2014 Crimson Logic Analyzer Kit",
+      "price": 79.99,
+      "category": "electronics",
+      "image": "/images/ij3n6TCTFVqpzaZnlmJDo_yEY4YYRv.png",
+      "description": "Custom dev kit for PCB analysis, firmware inspection, and bus sniffing.",
+      "source_price": 35.0
+    },
+    {
+      "id": "arb-1006",
+      "title": "USB Rubber Ducky Training Pack \u2014 Cyber Range Edition",
+      "price": 48.0,
+      "category": "electronics",
+      "image": "/images/dope7.jpg",
+      "description": "HID payload training pack for red-team labs.",
+      "source_price": 21.5
+    },
+    {
+      "id": "arb-1007",
+      "title": "EMF Lens-Finding Probe \u2014 Close Protection Audit Tool",
+      "price": 134.5,
+      "category": "redteam",
+      "image": "/images/dope9.jpg",
+      "description": "Field-grade EMF detector and lens finder for TSCM sweeps.",
+      "source_price": 62.0
+    },
+    {
+      "id": "arb-demo-1",
+      "title": "Sith Shit Tarot Death Tee",
+      "price": 44.99,
+      "category": "streetwear",
+      "image": "/images/dope11.jpg",
+      "description": "Streetwear placeholder from existing catalog.",
+      "source_price": 18.5
+    },
+    {
+      "id": "arb-demo-2",
+      "title": "Sith Shit Occult Crossbody Bag",
+      "price": 62.0,
+      "category": "accessories",
+      "image": "/images/dope13.jpg",
+      "description": "Streetwear accessory placeholder.",
+      "source_price": 26.0
+    },
+    {
+      "id": "arb-flipper-zero",
+      "title": "Flipper Zero \u2014 Portable Multi-Tool Pentester Device",
+      "price": 149.0,
+      "category": "electronics",
+      "image": "/images/KIc17u9MSB4Ayhn0Dhrdf_YlDqGJcl.png",
+      "description": "Popular pentest field tool. WiFi, Bluetooth, Sub-GHz, NFC, IR \u2014 research-grade handheld.",
+      "source_price": 89.0
+    }
+  ],
+  "last_sync": "store-image-route"
+}

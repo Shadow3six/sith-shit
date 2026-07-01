@@ -1,0 +1,31 @@
+DROPSHIP BRAIN PLAN
+Time: 2026-06-30T11:53
+Trends read: 5
+Designs available: 30
+Pending uploads: 36
+New trends: 0
+Duplicate/skipped trends: 5
+
+RECOMMENDED ACTION: Finish pending uploads first.
+These packages are already prepared; do not create new ones yet.
+
+Pending uploads:
+- printify: 2026-06-27-dark-nature-primal-occult-printify.md
+- printify: 2026-06-27-oversized-heavy-silhouettes-printify.md
+- printify: 2026-06-27-psychedelic-gothic-printify.md
+- printify: 2026-06-28-modern-witchy-everyday-wear-printify.md
+- printify: 2026-06-28-regal-gothic-revival-new-dynasties-printify.md
+- printify: 2026-06-28-ritual-graphics-replace-generic-dark-imagery-printify.md
+- printify: 2026-06-28-texture-works-as-hard-as-print-printify.md
+- printify: 2026-06-28-voluminous-silhouettes-sharpen-into-structured-stree-printify.md
+- printify: 2026-06-29-cyberpunk-evil-maiden-hybrid-printify.md
+- printify: 2026-06-29-dark-minimalist-luxury-streetwear-printify.md
+... and 26 more.
+
+State file: C:\Users\Austi\set4lyfe-mock\brain\dropship_state.json
+Generated 4 listings -> C:\Users\Austi\set4lyfe-mock\listings\2026-06-30.md
+Printify upload packages -> C:\Users\Austi\set4lyfe-mock\uploads\printify
+Printful upload packages -> C:\Users\Austi\set4lyfe-mock\uploads\printful
+Redbubble upload packages -> C:\Users\Austi\set4lyfe-mock\uploads\redbubble
+deploy.sh: line 13: netlify: command not found
+EXIT:127

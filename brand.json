@@ -1,0 +1,12 @@
+{
+  "brand": "Sith Shit",
+  "tagline": "Arbitrage sourced. Automated.",
+  "home": "/",
+  "admin": "/admin",
+  "categories": [
+    { "id": "streetwear", "label": "Streetwear" },
+    { "id": "electronics", "label": "Electronics" },
+    { "id": "redteam", "label": "Red Team" },
+    { "id": "accessories", "label": "Accessories" }
+  ]
+}

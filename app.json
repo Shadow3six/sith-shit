@@ -1,0 +1,9 @@
+{
+  "name": "sith-shit-store",
+  "scripts": {
+    "dev": "python3 store/server.py",
+    "seed": "python3 store/seed-from-arbitrage.py",
+    "scan": "python3 automation/marketplace_scanner.py",
+    "brain": "python3 automation/dropship_brain.py"
+  }
+}

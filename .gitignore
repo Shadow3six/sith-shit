@@ -1,0 +1,55 @@
+# OS junk
+.DS_Store
+Thumbs.db
+
+# Hermes / runtime artifacts
+.gallery-status.json
+.hermes/*
+!.hermes/.gitignore
+
+# Build / deploy artifacts
+.netlify/
+dist/
+build/
+
+# Generated output folders
+approved/
+denied/
+pending/
+designs/
+uploads/
+social/
+rotation/
+distribution/
+reviewer/
+assets/
+captions/
+listings/
+trends/
+automation/
+content-strategy/
+logos/
+review-queue.md
+review-queue.md.backup
+
+# Platform / environment
+*.pyc
+__pycache__/
+node_modules/
+
+# Local scripts
+apply-all-approved.sh
+approve-design.sh
+deny-design.sh
+deploy.sh
+review-designs.sh
+launch-reviewer.bat
+
+# Misc local docs (keep only curated repo files)
+AUTOMATION.md
+DESIGN-PIPELINE.md
+UPLOAD_GUIDE.md
+trends_cache.md
+
+# Optional local Python cache
+*.egg-info/

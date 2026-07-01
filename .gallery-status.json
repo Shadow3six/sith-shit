@@ -1,3 +1,25 @@
 {
-  ".gallery-status.json": "approved"
+  ".gallery-status.json": "approved",
+  "x": "approved",
+  "to-verify": "approved",
+  "test.png": "approved",
+  "KIc17u9MSB4Ayhn0Dhrdf_YlDqGJcl.png": "approve",
+  "dope11.jpg": "approve",
+  "dope10.jpg": "approve",
+  "dope.jpg": "approve",
+  "dope12.jpg": "approve",
+  "dope13.jpg": "approve",
+  "dope14.jpg": "approve",
+  "dope15.jpg": "approve",
+  "dope5.jpg": "approve",
+  "dope4.jpg": "approve",
+  "dope3.jpg": "approve",
+  "dope2.jpg": "approve",
+  "dope6.jpg": "approve",
+  "dope7.jpg": "approve",
+  "dope8.jpg": "approve",
+  "dope9.jpg": "deny",
+  "gpt.png": "approve",
+  "ij3n6TCTFVqpzaZnlmJDo_yEY4YYRv.png": "approve",
+  "vLTE9_HSJE6mtXLtPUG59_0d0tlvoI.png": "approve"
 }

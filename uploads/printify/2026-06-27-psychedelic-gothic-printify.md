@@ -1,24 +1,18 @@
-# Printify Upload Package — Sith Shit Psychedelic Gothic
+# Printify Upload Package — Sith Shit Psychedelic Gothic Tee
 
 ## Design File
-C:\Users\Austi\set4lyfe-mock\assets\designs\tarot-death-demoness.png
+C:\Users\Austi\set4lyfe-mock\assets\batch-006-deco.png
+
+Recommended product template: heavy cotton tee with front-center print
 
 ## Product Title
 Sith Shit Psychedelic Gothic Tee — Arcane Tarot Death Demoness Streetwear — Trip with Drip
 
 ## Description
-Built from this week’s trend: Psychedelic Gothic. Dark base tones with neon accents and surreal imagery create high-contrast, post-ready looks that feel alive instead of flat. 220 GSM heavyweight cotton, pre-washed vintage hand, oversized unisex. Archival print. Independent streetwear — Trip with Drip — Always.
+Dark base tones with neon accents and surreal imagery create high-contrast, post-ready looks that feel alive instead of flat. 220 GSM, pre-washed, oversized. Independent streetwear. Trip with Drip — Always.
 
 ## Tags
-tarot death, demoness tee, gothic streetwear, reaper shirt, occult fashion, tarot card, crimson gold black, oversized tee, alternative fashion, dark aesthetic, indie streetwear, demon core, gothic luxury, psychedelic-gothic
+Psychedelic, Gothic, gothic streetwear, occult apparel, tarot aesthetic, dark luxury, oversized tee, Trip with Drip, sith shit
 
-## Product
-Unisex Heavyweight Tee (200-240 GSM)
-
-## Placement
-Chest (front-center)
-
-## Notes
-- Single design, small batch, no restocks planned
-- Upload PNG as-is; no background removal needed
-- Use Sith Shit brand colors: deep crimson, black, antique gold
+## Image prompt
+C:\Users\Austi\set4lyfe-mock\prompts\tarot-death-demoness.txt

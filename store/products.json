@@ -1,0 +1,60 @@
+{
+  "products": [
+    {
+      "id": "flipper-zero",
+      "title": "Flipper Zero \u2014 Pentest Multi-Tool",
+      "price": 149.0,
+      "category": "electronics",
+      "image": "/images/approved/dope.jpg",
+      "description": "Flipper Zero pentest handheld.",
+      "source_price": 89.0
+    },
+    {
+      "id": "rfid-nfc",
+      "title": "RFID NFC Research Bundle",
+      "price": 64.5,
+      "category": "electronics",
+      "image": "/images/approved/dope2.jpg",
+      "description": "13.56MHz NFC audit and research tools.",
+      "source_price": 29.99
+    },
+    {
+      "id": "lockpick",
+      "title": "Lockpicking Practice Set",
+      "price": 54.0,
+      "category": "redteam",
+      "image": "/images/approved/dope3.jpg",
+      "description": "Practice lock picks and transparent training locks.",
+      "source_price": 24.5
+    },
+    {
+      "id": "rf-detector",
+      "title": "Covert RF Detector",
+      "price": 119.0,
+      "category": "redteam",
+      "image": "/images/approved/dope4.jpg",
+      "description": "Compact RF surveillance detector for sweeps.",
+      "source_price": 54.25
+    },
+    {
+      "id": "rubber-ducky",
+      "title": "USB Rubber Ducky Training Pack",
+      "price": 48.0,
+      "category": "electronics",
+      "image": "/images/approved/dope5.jpg",
+      "description": "HID injection training for red-team labs.",
+      "source_price": 21.5
+    },
+    {
+      "id": "sith-tarot",
+      "title": "Sith Shit Tarot Tee",
+      "price": 44.99,
+      "category": "streetwear",
+      "image": "/images/approved/dope6.jpg",
+      "description": "Streetwear placeholder using approved assets.",
+      "source_price": 18.5
+    }
+  ],
+  "orders": [],
+  "last_sync": null
+}

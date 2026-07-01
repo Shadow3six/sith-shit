@@ -166,34 +166,56 @@ def guided_upload(platform: str, start_index: int = 0):
     print(f"{'='*60}")
 
 
+def non_interactive_upload(platform: str, start_index: int = 0):
+    platform_dir = PLATFORMS[platform]
+    packages = load_packages(platform_dir)
+    pending = [pkg for pkg in packages
+               if not (platform_dir / f"{pkg['file']}.uploaded").exists()]
+    if not pending:
+        print(f"{platform}: no pending uploads")
+        return
+    pkg = pending[start_index]
+    print(f"PENDING: {platform} > {pkg['file']}")
+    print(f"TITLE:    {pkg['title']}")
+    print(f"DESIGN:   {pkg['design_file']}")
+    print(f"PRODUCT:  {pkg['product']}")
+    print(f"PLACE:    {pkg['placement']}")
+    print(f"URL:      {PLATFORM_URLS[platform]}")
+
+
 def main():
     platform = "printify"
     start_index = 0
-    
+    non_interactive = False
+
     args = sys.argv[1:]
     i = 0
     while i < len(args):
-        if args[i] == "--platform" and i+1 < len(args):
-            platform = args[i+1].lower()
+        if args[i] == "--platform" and i + 1 < len(args):
+            platform = args[i + 1].lower()
             i += 2
-        elif args[i] == "--start-from" and i+1 < len(args):
-            start_index = int(args[i+1])
+        elif args[i] == "--start-from" and i + 1 < len(args):
+            start_index = int(args[i + 1])
             i += 2
+        elif args[i] == "--non-interactive":
+            non_interactive = True
+            i += 1
         else:
             i += 1
-    
+
     if platform not in PLATFORMS:
         print(f"✗ Unknown platform: {platform}")
         print(f"  Available: {', '.join(PLATFORMS.keys())}")
         sys.exit(1)
-    
-    # Show status first
+
+    if non_interactive:
+        non_interactive_upload(platform, start_index)
+        return
+
     pending = show_status(platform)
-    
     if not pending:
         print(f"\n  All {platform} packages are already uploaded! ✓")
         return
-    
     print(f"\n  Ready to upload {len(pending)} pending items.")
     confirm = input("  Start guided upload? (y/n): ").strip().lower()
     if confirm == "y":

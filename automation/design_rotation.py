@@ -9,8 +9,7 @@ Usage:
     python automation/design_rotation.py [--date YYYY-MM-DD]
 """
 
-import json
-import sys
+import re, json, sys
 from pathlib import Path
 from datetime import datetime
 
@@ -20,6 +19,55 @@ TRENDS_DIR = ROOT / "trends"
 ASSETS_DIR = ROOT / "assets"
 OUTPUT_DIR = ROOT / "rotation"
 DESIGN_FILE = ROOT / "assets" / "designs" / "tarot-death-demoness.png"
+PROMPTS_DIR = ROOT / "prompts"
+
+
+def list_prompt_files():
+    if not PROMPTS_DIR.exists():
+        return []
+    return sorted(PROMPTS_DIR.glob("*.txt"))
+
+
+def pick_best_prompt(trend):
+    candidates = list_prompt_files()
+    if not candidates:
+        return None
+    slug = re.sub(r"[^a-z0-9]+", "-", (trend.get("trend") or "").lower()).strip("-")
+    keywords = [slug]
+    for word in (trend.get("trend") or "").split():
+        word = word.strip(".,/\\|").lower()
+        if word and len(word) > 3:
+            keywords.append(word)
+    best = None
+    best_score = -1
+    for path in candidates:
+        score = 0
+        text = path.read_text(encoding="utf-8", errors="ignore").lower()
+        for kw in keywords:
+            if kw and kw in text:
+                score += 2
+            if kw and kw in path.name.lower():
+                score += 3
+        if score > best_score:
+            best_score = score
+            best = path
+    return best if best_score > 0 else None
+
+
+def prompt_brief_block():
+    prompts = list_prompt_files()
+    if not prompts:
+        return []
+    lines = [
+        "",
+        "---",
+        "",
+        "## Image Prompts",
+        "",
+    ]
+    for p in prompts:
+        lines.append(f"- `{p}`")
+    return lines
 
 
 def latest_trend_file() -> Path | None:
